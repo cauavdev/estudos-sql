@@ -1,0 +1,4 @@
+* Nesta seção 8 do curso, será abordado base de dados no Python, mas sem foco na linguagem SQL (por enquanto). *
+
+
+
