@@ -2,6 +2,7 @@
 # Aula: Criando minha primeira tabela no SQLite3 (DBeaver)
 # Aula: Inserindo Valores (INSERT INTO), DELETE sem WHERE e zerando a sqlite_sequence
 # Aula: Usando placeholders para maior segurança (bindings) no SQLite
+# Aula: executemany - Inserindo vários valores com placeholders no SQLite
 
 import sqlite3
 from pathlib import Path
@@ -41,9 +42,23 @@ sql = (
     f'INSERT INTO {TABLE_NAME} '
     '(name, weight) '
     'VALUES ' 
-    '(?, ?)'
+    '(:nome, :peso)'
 )
-cursor.execute(sql, ['Joana', 4])
+# cursor.execute(sql, ['Joana', 4])
+""" cursor.executemany(
+    sql, 
+    (
+        ('Joana', 4), ('Luiz', 5)
+    )
+) """
+cursor.execute(sql, {'nome': 'Sem nome', 'peso': 3})
+cursor.executemany(sql, (
+    {'nome': 'Joao', 'peso': 3},
+    {'nome': 'Maria', 'peso': 2},
+    {'nome': 'Helena', 'peso': 4},
+    {'nome': 'Sem nome', 'peso': 5},
+
+))
 connection.commit() 
 print(sql)
 
