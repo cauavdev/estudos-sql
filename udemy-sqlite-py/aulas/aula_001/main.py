@@ -1,6 +1,6 @@
 # Aula: Criando meu primeiro arquivo do SQLite (db.sqlite3)
 # Aula: Criando minha primeira tabela no SQLite3 (DBeaver)
-
+# Aula: Inserindo Valores (INSERT INTO), DELETE sem WHERE e zerando a sqlite_sequence
 
 import sqlite3
 from pathlib import Path
@@ -14,6 +14,16 @@ TABLE_NAME = 'customers'
 connection = sqlite3.connect(DB_FILE) # abre a conexão e cria o arquivo do banco se ele não existir
 cursor = connection.cursor()   # permite o trabalho dentro da base de dados
 
+#CUIDADO: fazer delete sem where
+cursor.execute(
+    f'DELETE FROM {TABLE_NAME}'
+)
+cursor.execute(
+    f'DELETE FROM sqlite_sequence WHERE name="{TABLE_NAME}"'
+)
+connection.commit()
+
+#Cria a tabela
 cursor.execute(
     f'CREATE TABLE IF NOT EXISTS {TABLE_NAME}'
     '('
@@ -22,7 +32,15 @@ cursor.execute(
     'weight REAL'
     ')'
 )
-connection.commit()
+connection.commit()  # Salva as alterações na tabela
+
+# Registra valores nas colunas da tabela
+# CUIDADO: sql injection
+cursor.execute(
+    f'INSERT INTO {TABLE_NAME} (id, name, weight) '
+    'VALUES (NULL, "Luiza", 5), (NULL, "Maria", 4)'
+)
+connection.commit() 
 
 
 cursor.close()        # é fechado primeiro, depende do connection para existir
