@@ -1,6 +1,7 @@
 # Aula: Criando meu primeiro arquivo do SQLite (db.sqlite3)
 # Aula: Criando minha primeira tabela no SQLite3 (DBeaver)
 # Aula: Inserindo Valores (INSERT INTO), DELETE sem WHERE e zerando a sqlite_sequence
+# Aula: Usando placeholders para maior segurança (bindings) no SQLite
 
 import sqlite3
 from pathlib import Path
@@ -36,12 +37,15 @@ connection.commit()  # Salva as alterações na tabela
 
 # Registra valores nas colunas da tabela
 # CUIDADO: sql injection
-cursor.execute(
-    f'INSERT INTO {TABLE_NAME} (id, name, weight) '
-    'VALUES (NULL, "Luiza", 5), (NULL, "Maria", 4)'
+sql = (
+    f'INSERT INTO {TABLE_NAME} '
+    '(name, weight) '
+    'VALUES ' 
+    '(?, ?)'
 )
+cursor.execute(sql, ['Joana', 4])
 connection.commit() 
-
+print(sql)
 
 cursor.close()        # é fechado primeiro, depende do connection para existir
 connection.close()    # é fechado depois, fecha a conexão geral
