@@ -3,6 +3,7 @@
 # Aula: Inserindo Valores (INSERT INTO), DELETE sem WHERE e zerando a sqlite_sequence
 # Aula: Usando placeholders para maior segurança (bindings) no SQLite
 # Aula: executemany - Inserindo vários valores com placeholders no SQLite
+# Aula: SELECT do SQL com fetch no SQLite3 do Python
 
 import sqlite3
 from pathlib import Path
@@ -60,7 +61,9 @@ cursor.executemany(sql, (
 
 ))
 connection.commit() 
-print(sql)
 
 cursor.close()        # é fechado primeiro, depende do connection para existir
 connection.close()    # é fechado depois, fecha a conexão geral
+
+if __name__ == '__main__':
+    print(sql)
