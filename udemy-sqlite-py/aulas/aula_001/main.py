@@ -4,6 +4,9 @@
 # Aula: Usando placeholders para maior segurança (bindings) no SQLite
 # Aula: executemany - Inserindo vários valores com placeholders no SQLite
 # Aula: SELECT do SQL com fetch no SQLite3 do Python
+# Aula: O que é CRUD + DELETE com e sem WHERE no SQLite3 do Python
+# Aula: UPDATE no SQLite com Python
+
 
 import sqlite3
 from pathlib import Path
@@ -17,10 +20,16 @@ TABLE_NAME = 'customers'
 connection = sqlite3.connect(DB_FILE) # abre a conexão e cria o arquivo do banco se ele não existir
 cursor = connection.cursor()   # permite o trabalho dentro da base de dados
 
+# CRUD - Create Read   Update Delete
+# SQL  - INSERT SELECT UPDATE DELETE
+
+
 #CUIDADO: fazer delete sem where
 cursor.execute(
     f'DELETE FROM {TABLE_NAME}'
 )
+
+# DELETE mais cuidadoso
 cursor.execute(
     f'DELETE FROM sqlite_sequence WHERE name="{TABLE_NAME}"'
 )
@@ -62,8 +71,34 @@ cursor.executemany(sql, (
 ))
 connection.commit() 
 
-cursor.close()        # é fechado primeiro, depende do connection para existir
-connection.close()    # é fechado depois, fecha a conexão geral
-
 if __name__ == '__main__':
     print(sql)
+
+    cursor.execute(
+        f'DELETE FROM {TABLE_NAME} '
+        'WHERE id = "3"'
+    )
+    cursor.execute(
+        f'DELETE FROM {TABLE_NAME} '
+        'WHERE id = 1'
+
+    )
+    connection.commit()
+
+    cursor.execute(
+        f'UPDATE {TABLE_NAME} '
+        'SET name="Qualquer Valor", weight=67.89 '
+        'WHERE id = 2'
+    )
+    connection.commit()
+
+    cursor.execute(
+        f'SELECT * FROM {TABLE_NAME}'
+    )
+
+    for row in cursor.fetchall():
+        _id, name, weight = row
+        print(_id, name, weight)
+
+    cursor.close()        # é fechado primeiro, depende do connection para existir
+    connection.close()    # é fechado depois, fecha a conexão geral
