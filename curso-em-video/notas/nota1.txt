@@ -1,0 +1,12 @@
+============================= MySQL =============================
+
+Comandos que a linguagem possui:
+
+DDL ---> Definição    (Definir, Criar...)
+DML ---> Manipulação  (Incluir, Excluir, Alterar...)
+DQL ---> Solicitações (SELECT)
+DCL ---> Controle     (Regras e Restrições)
+DTL ---> Transações   (Durabilidade, Isolamento, Consistência e Atomicidade)
+
+-----------------------------------------------------------------
+
