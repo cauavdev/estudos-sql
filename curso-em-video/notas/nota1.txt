@@ -73,6 +73,39 @@ PRIMARY KEY (id)       <--- Código único da linha (sem duplicados).
 ) DEFAULT CHARSET = utf8mb4;
 
 
-!!!
+!!!--------------------------------------------------------------
 (No SQLite): algumas coisas dessa tabela não se traduzem igual. O AUTO_INCREMENT vira AUTOINCREMENT e vem junto com INTEGER PRIMARY KEY, como na aula 392. E o ENUM não existe no SQLite, então o "M ou F" teria outro jeito. Anota isso no .txt.
-!!!
+!!!--------------------------------------------------------------
+
+
+-----------------------------------------------------------------
+
+===== INSERINDO DADOS NA TABELA =====
+
+INSERT INTO pessoas
+(nome, nascimento, sexo, peso, altura, nacionalidade)  <--- Sem id.
+VALUES
+('Cauã', '1987-02-07', 'M', '53.5', '1.67', 'Brasil');
+
+!!!--------------------------------------------------------------
+Para ver a Tabela:    SELECT * FROM pessoas;
+Para inserir outro dado: Mudo os valores.
+Faz mais sentido usar DEFAULT para o id:
+(id, nome, nascimento, sexo, peso, altura, nacionalidade)
+(DEFAULT, 'Creuza', '1920-12-30', 'F', '50.2', '1.65', DEFAULT)
+!!!--------------------------------------------------------------
+
+!!!--------------------------------------------------------------
+SE EU PRECISAR INSERIR DADOS E A ORDEM DOS CAMPOS FOREM AS MESMAS
+DEFINIDAS NO BANCO, A LINHA COM OS CAMPOS DA TABELA NÃO É NECESSÁRIA. 
+!!!--------------------------------------------------------------
+
+INSERT INTO pessoas VALUES
+(DEFAULT, 'Ana', '1975-12-22', 'F', '52.2', '1.58', 'EUA'),
+(DEFAULT, 'Pedro', '2000-07-15', 'M', '63.4', '1.7', 'DEFAULT'),
+(DEFAULT, 'Mariana', '1999-05-30', 'F', '75.9', '1.80', 'Portugal'); 
+
+
+-----------------------------------------------------------------
+
+
