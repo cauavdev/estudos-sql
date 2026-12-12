@@ -1,0 +1,6 @@
+===== ALTERANDO A ESTRUTURA DA TABELA =====
+
+Comando para alterar a estrutura da tabela: ALTER TABLE
+
+ALTER TABLE pessoas
+ADD COLUMN profissao VARCHAR(10);

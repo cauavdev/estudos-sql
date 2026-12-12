@@ -1,0 +1,26 @@
+===== CRIAÇÃO DO BANCO DE DADOS =====
+
+---------- Para criar o Banco de Dados ----------
+
+CREATE DATABASE cadastro;
+
+---------- Para criar uma Tabela ----------
+
+USE cadastro     
+CREATE TABLE pessoas(
+nome varchar(30),
+idade tinyint(3),
+sexo char(1),
+peso float,
+altura float,
+nacionalidade varchar(20)
+);
+
+TIPOS PRIMITIVOS --> NÚMERO     -> Inteiro, Reais, Lógicos.
+                     DATA/TEMPO -> ...
+                     LITERAL    -> Caractere, Texto, binário e Coleção.
+                     ESPACIAL   -> ...
+
+---------- Para olhar uma tabela ----------
+
+DESCRIBE pessoas;

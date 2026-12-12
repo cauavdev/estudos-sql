@@ -1,0 +1,25 @@
+===== MELHORANDO O BANCO DE DADOS =====
+
+---------- Recriando o Banco de Dados ----------
+
+CREATE DATABASE cadastro
+DEFAULT CHARACTER SET utf8mb4    <--- aceita acentos, símbolos e etc.
+DEFAULT COLLATE utf8mb4_general_ci;  <--- Ordenação moderna.
+USE cadastro;
+
+CREATE TABLE pessoas ( 
+id int NOT NULL AUTO_INCREMENT, <--- ID obrigatório e automático.
+nome VARCHAR(30) NOT NULL,  <--- obriga o usuário a digitar.
+nascimento DATE,
+sexo ENUM('M','F'),      <--- valores aceitos apenas M ou F.
+peso DECIMAL(5,2),   <--- 5 casas, duas após a vírgula (ex: 102,35kg).
+altura DECIMAL(3,2),   
+nacionalidade VARCHAR(20) DEFAULT 'Brasil', <--- Brasil por padrão.
+PRIMARY KEY (id)       <--- Código único da linha (sem duplicados).
+) DEFAULT CHARSET = utf8mb4;
+
+
+!!!--------------------------------------------------------------
+(No SQLite): algumas coisas dessa tabela não se traduzem igual. O AUTO_INCREMENT vira AUTOINCREMENT e vem junto com INTEGER PRIMARY KEY, como na aula 392. E o ENUM não existe no SQLite, então o "M ou F" teria outro jeito. Anota isso no .txt.
+!!!--------------------------------------------------------------
+
