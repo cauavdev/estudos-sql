@@ -1,6 +1,61 @@
 ===== ALTERANDO A ESTRUTURA DA TABELA =====
 
+---------- Para ADICIONAR uma nova coluna ----------
+
 Comando para alterar a estrutura da tabela: ALTER TABLE
 
 ALTER TABLE pessoas
 ADD COLUMN profissao VARCHAR(10);
+
+---------- Para REMOVER uma coluna ----------
+
+ALTER TABLE pessoas
+DROP COLUMN profissao;
+
+---------- Para REALOCAR uma coluna ----------
+
+ALTER TABLE pessoas
+ADD COLUMN profissao VARCHAR(10) AFTER nome;  <--- "profissao" após "nome".
+
+---------- Para colocar no INÍCIO ----------
+
+ALTER TABLE pessoas
+ADD codigo int first;   <--- Coluna "codigo" no início.
+
+---------- Modificando definições ----------
+
+ALTER TABLE pessoas
+MODIFY COLUMN profissao VARCHAR(20) NOT NULL DEFAULT '';
+
+---------- RENOMEANDO uma coluna ----------
+
+ALTER TABLE pessoas
+CHANGE COLUMN profissao prof VARCHAR(20) NOT NULL DEFAULT ''; 
+
+---------- RENOMEANDO uma Tabela ----------
+
+ALTER TABLE pessoas
+RENAME TO gafanhotos;
+
+---------- CRIANDO uma NOVA Tabela ----------
+             com Chave Primária
+
+CREATE TABLE IF NOT EXISTS cursos ( 
+nome VARCHAR(30) NOT NULL UNIQUE,  <--- Ninguém pode usar o mesmo nome
+descricao TEXT,
+carga INT UNSIGNED,
+totaulas INT UNSIGNED,
+ano YEAR DEFAULT '2026'
+) DEFAULT CHARSET = utf8mb4;
+
+ALTER TABLE cursos                
+ADD COLUMN idcursos INT FIRST;     <---| 
+                                       |---- Criando Chave Primária
+ALTER TABLE cursos                     |
+ADD PRIMARY KEY (idcursos);        <---|
+
+
+---------- Para APAGAR a Tabela inteira ----------
+
+DROP TABLE cursos;
+
