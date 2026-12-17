@@ -1,0 +1,11 @@
+===== GERANDO CÓPIAS DE SEGURANÇA =====
+
+O Backup/Cópia do Banco de Dados é chamado de:
+
+      ------>     DUMP     <------
+
+---------- Dentro do Workbench ----------
+
+Para não precisar criar outro Banco quando importar:
+
+Ativar ---> Include Create Schema
