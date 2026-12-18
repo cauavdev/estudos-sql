@@ -1,0 +1,103 @@
+===== SELECT 01 =====
+
+---------- Ordenando Tabela ----------
+
+
+SELECT * FROM cursos
+ORDER BY nome; <--- Deixa em ordem ALFABÉTICA.
+
+- Também Serve:
+    SELECT * FROM cursos
+    ORDER BY nome ASC;
+----------
+
+SELECT * FROM cursos
+ORDER BY nome DESC; <--- Ordem ALFABÉTICA INVERSA.
+
+|__________________________|
+|ASC  -> Ordem CRESCENTE   |
+|DESC -> Ordem DECRESCENTE |
+|--------------------------|
+
+---------- Mostrando APENAS Colunas Desejadas ----------
+
+
+SELECT nome, carga, ano FROM cursos
+ORDER BY nome;
+
+(Mostra apenas as colunas: "nome", "carga" e "ano".)
+
+- Também pode colocar na ordem desejada:
+    SELECT ano, nome, carga FROM cursos
+    ORDER BY nome;
+
+(Mostra as colunas: "ano", "nome" e "carga".)
+
+----------
+
+SELECT * FROM cursos
+WHERE ano  = '2016'
+ORDER BY nome;
+
+(Mostra apenas os cursos de 2016, em ordem ALFABÉTICA.)
+
+- Também não precisa colocar o ano se não quiser.
+    SELECT nome, carga FROM cursos
+    WHERE ano = '2016'
+    ORDER BY nome;
+
+
+---------- Ordenando por ANO e por NOME ----------
+
+
+SELECT ano, nome, carga FROM cursos
+ORDER BY ano, nome; <--- Organizadas por ano e os anos organizados por nome.
+
+SELECT nome, descricao, ano FROM cursos
+WHERE ano <= '2015'
+ORDER BY nome;  <--- Colunas em ordem ALFABÉTICA com ano <= 2015.
+
+Operadores Relacionais Básicos: 
+=   --> Igual (<>)
+!=  --> Diferente
+>   --> Maior
+<   --> Menor
+>=  --> Maior ou Igual
+<=  --> Menor ou Igual
+
+
+---------- Selecionando INTERVALOS ----------
+
+
+----- OPERADOR BETWEEN -----
+
+SELECT nome, ano FROM cursos
+WHERE ano BETWEEN 2014 AND 2016;
+
+(Mostra as colunas curso e ano que estão entre 2014 e 2016).
+
+----- OPERADOR IN -----
+
+SELECT nome, descricao, ano FROM cursos
+WHERE ano IN (2014, 2016)
+ORDER BY ano;
+
+(Mostra só os que você selecionou, sem intervalo entre eles).
+
+
+---------- Combinando Testes ----------
+
+
+----- OPERADOR AND -----
+
+SELECT nome, carga, totaulas FROM cursos
+WHERE carga > 35 AND totaulas < 30;
+
+(Mostra as colunas que tem carga > 35 e total de aulas < 30).
+
+----- OPERADOR 0R -----
+
+SELECT nome, carga, totaulas FROM cursos
+WHERE carga > 35 OR totaulas < 30;
+
+(Mostra as colunas que tem carga > 35 OU total de aulas < 30).
