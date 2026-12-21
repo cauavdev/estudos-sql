@@ -1,0 +1,8 @@
+========== EXERCÍCIO 01 ==========
+
+Enunciado: "Uma lista com o nome de todas as mulheres (gafanhotas)"
+
+Resposta:
+
+SELECT * FROM gafanhotos
+WHERE sexo = 'F';

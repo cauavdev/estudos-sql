@@ -1,0 +1,128 @@
+===== SELECT 02 =====
+
+---------- Seleção por NOME ----------
+
+
+SELECT * FROM cursos
+WHERE nome = 'PHP';
+
+(Seleciona todos os registros da tabela cursos que tem o nome 'PHP'.)
+
+----- Usando o LIKE -----
+
+SELECT * FROM cursos
+WHERE nome LIKE 'P%';   <--- Case Sensitive. Pode ser 'P%' ou 'p%'.
+
+(Mostra os registros que tem o nome começando em "P".)
+(Sem o %, ele buscaria o nome literalmente sendo: "P".)
+
+----------
+
+SELECT * FROM cursos
+WHERE nome LIKE '%P';
+
+(Com a % antes da letra, ele mostra os nome que terminam em "P).
+
+----------
+
+SELECT * FROM cursos
+WHERE nome LIKE '%A%';
+
+(Assim, ele mostra os nomes que tem "A" em qualquer lugar.)
+
+----------
+
+SELECT * FROM cursos
+WHERE nome NOT LIKE '%A%';
+
+(Mostra os que NÃO possuem a letra "A" em lugar nenhum.)
+
+----------
+
+SELECT * FROM cursos
+WHERE nome LIKE 'PH%P';
+
+(Mostra os que começam com "PH", tenham qualquer coisa após,
+inclusive vazio e terminem com "P").
+
+----------
+
+SELECT * FROM cursos
+WHERE nome LIKE 'PH%P_';
+
+(Mostra o mesmo que o anterior, mas o _ EXIGE que tenha algo no final).
+(Cada _ corresponde a uma letra)!!!
+
+----- Buscando pessoas com "Silva" no Nome -----
+
+SELECT * FROM gafanhotos
+WHERE nome LIKE '%_silva%';
+
+(Sem o _ antes, uma pessoa com o nome Silvana, por exemplo,
+apareceria nos registros).
+
+
+---------- Distinguindo ( DISTINCT ) ----------
+
+
+SELECT DISTINCT nacionalidade FROM gafanhotos;
+
+(Mostra as ocorrências distintas sem repetição)
+
+Exemplo: Nacionalidades | Nacionalidades COM O DISTINCT
+         |              | |
+         ---> Brasil    | ---> Brasil
+              Angola    |      Angola
+              Brasil    |      EUA
+              Brasil    |      Irlanda
+              EUA       |
+              Angola    |
+              Irlanda   |
+              Brasil    |
+
+
+---------- Funções de Agregação ----------
+
+
+SELECT count(*) FROM cursos;
+
+(Retorna a quantidade de registros existentes.)
+(Exemplo: Se houver 30 linhas, Retorna ---> 30 ).
+
+----- Sendo Mais Específico -----
+
+SELECT count(*) FROM cursos WHERE carga > 40;
+
+(Mostra a quantidade de cursos que tem carga maior que 40.)
+(Exemplo: Se houver 6 cursos que satisfaçam isso, retorna ---> 6 ).
+
+----- Usando o MAX -----
+
+SELECT MAX(carga) FROM cursos;
+
+(Mostra o registro que tem o maior número, neste caso, de carga).
+(As cargas de maior número são as que tem 60,
+sendo assim, ele retorna ---> 60 ).
+
+----- Usando o MIN -----
+
+SELECT nome, MIN(totaulas) FROM cursos
+WHERE ano = '2016';
+
+(Mostra o curso que teve o menor número de aulas no ano de 2016).
+
+----- Usando o SUM -----
+
+SELECT SUM(totaulas) FROM cursos;
+
+(Mostra a soma da quantidade de todas as aulas dos cursos registrados).
+
+----- Usando o AVG ( MÉDIA ) -----
+
+SELECT AVG(totaulas) FROM cursos;
+
+(Mostra a média da quantidade de todas as aulas).
+Exemplo: Soma do total de todas as aulas = 583
+              Quantidade de cursos       = 30
+
+              AVG ---> 583 / 30 = 19,4333
