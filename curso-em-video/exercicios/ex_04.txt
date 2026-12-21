@@ -1,0 +1,9 @@
+========== EXERCÍCIO 04 ==========
+
+Enunciado: "Uma lista com todos os dados de todas as mulheres que nasceram 
+           no Brasil e têm seu nome iniciando com a letra J"
+
+Resposta:
+
+SELECT * FROM gafanhotos
+WHERE sexo = 'F' AND nacionalidade = 'Brasil' AND nome LIKE 'J%';

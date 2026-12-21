@@ -1,0 +1,7 @@
+========== EXERCÍCIO 06 ==========
+
+Enunciado: "Qual é a maior altura entre gafanhotos homens que nasceram no Brasil?"
+
+Resposta:
+
+SELECT MAX(altura) FROM gafanhotos WHERE nacionalidade = 'Brasil';

@@ -1,0 +1,10 @@
+========== EXERCÍCIO 05 ==========
+
+Enunciado: "Uma lista com o nome e nacionalidade de todos os homens que têm
+           Silva no nome, não nasceram no Brasil e pesam menos de 100Kg"
+
+Resposta:
+
+SELECT nome, nacionalidade FROM gafanhotos
+WHERE sexo = 'M' AND nome LIKE '%silva%'
+AND NOT nacionalidade = 'Brasil' AND peso < 100;

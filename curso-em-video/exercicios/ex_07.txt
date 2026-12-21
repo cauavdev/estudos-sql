@@ -1,0 +1,7 @@
+========== EXERCÍCIO 07 ==========
+
+Enunciado: "Qual é a média de peso de todos os gafanhotos cadastrados?"
+
+Resposta:
+
+SELECT AVG(peso) FROM gafanhotos;
