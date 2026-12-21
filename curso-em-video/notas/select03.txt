@@ -33,6 +33,8 @@ GROUP BY ano
 HAVING count(ano) >= 5
 ORDER BY count(*) DESC;
 
-(Utilizando o HAVING, mostro apenas os cursos por ano que tem a quantidade
+(Utilizando o HAVING, mostra apenas os cursos por ano que tem a quantidade
 de ocorrências maior ou igual a 5 ).
-(Só pode usar o HAVING com o campo que você agrupou com o GROUP BY).
+(O WHERE filtra as linhas antes de agrupar.
+ O HAVING filtra os grupos depois de agrupar,
+ normalmente usando uma função, como o count(*).)
