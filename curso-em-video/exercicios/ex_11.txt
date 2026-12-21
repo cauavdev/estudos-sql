@@ -1,0 +1,10 @@
+========== EXERCÍCIO 11 ==========
+
+Enunciado: "Quantos gafanhotos homens e quantas mulheres 
+           nasceram após 01/Jan/2005"
+
+Resposta:
+
+SELECT sexo, count(*) FROM gafanhotos
+WHERE nascimento > '2005-01-01'
+GROUP BY sexo;

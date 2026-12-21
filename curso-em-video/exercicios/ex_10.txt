@@ -1,0 +1,10 @@
+========== EXERCÍCIO 10 ==========
+
+Enunciado: "Uma lista com as profissões dos gafanhotos e seus
+           respectivos quantitativos"
+
+Resposta:
+
+SELECT profissao, count(*) FROM gafanhotos
+GROUP BY profissao
+ORDER BY count(*) DESC;

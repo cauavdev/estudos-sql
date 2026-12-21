@@ -1,0 +1,14 @@
+========== EXERCÍCIO 12 ==========
+
+Enunciado: "Uma lista com gafanhotos que nasceram fora do Brasil,
+           mostrando o país de origem e o total de pessoas nascidas
+           lá. Só nos interessam os países que tiverem mais de 3
+           gafanhotos com essa nacionalidade".
+
+Resposta:
+
+SELECT nacionalidade, count(*) FROM gafanhotos
+WHERE NOT nacionalidade = 'Brasil'
+GROUP BY nacionalidade
+HAVING count(nacionalidade) > 3
+ORDER BY nacionalidade DESC;

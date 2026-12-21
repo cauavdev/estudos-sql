@@ -1,0 +1,38 @@
+===== SELECT 03 =====
+
+
+---------- Agrupando ( GROUP BY ) ----------
+
+
+SELECT carga, count(nome)  FROM cursos
+GROUP BY carga;
+
+(Mostra duas colunas, uma com as cargas existentes, semelhante ao DISTINCT,
+porém, mostra outra coluna com a quantidade existente de registros com
+aquela quantidade de carga.)
+
+Exemplo: 
+        Na Tabela Normal | Na tabela com GROUP BY e count(nome)
+        |                | |
+        |---> carga      | |---> carga  | count(nome)
+               40        |        40    |     3
+               20        |        20    |     3
+               40        |        10    |     1
+               10        |        15    |     1
+               20        |              
+               40        |              
+               20        |              
+               15        |              
+
+
+---------- Agrupando e Agregando ( HAVING ) ----------
+
+
+SELECT ano, count(*) FROM cursos
+GROUP BY ano
+HAVING count(ano) >= 5
+ORDER BY count(*) DESC;
+
+(Utilizando o HAVING, mostro apenas os cursos por ano que tem a quantidade
+de ocorrências maior ou igual a 5 ).
+(Só pode usar o HAVING com o campo que você agrupou com o GROUP BY).
