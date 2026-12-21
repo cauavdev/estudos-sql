@@ -20,6 +20,6 @@ PRIMARY KEY (id)       <--- Código único da linha (sem duplicados).
 
 
 !!!--------------------------------------------------------------
-(No SQLite): algumas coisas dessa tabela não se traduzem igual. O AUTO_INCREMENT vira AUTOINCREMENT e vem junto com INTEGER PRIMARY KEY, como na aula 392. E o ENUM não existe no SQLite, então o "M ou F" teria outro jeito. Anota isso no .txt.
+(No SQLite): algumas coisas dessa tabela não se traduzem igual. O AUTO_INCREMENT vira AUTOINCREMENT e vem junto com INTEGER PRIMARY KEY, como na aula 392. E o ENUM não existe no SQLite, então o "M ou F" teria outro jeito.
 !!!--------------------------------------------------------------
 

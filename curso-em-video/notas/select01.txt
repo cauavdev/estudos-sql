@@ -58,7 +58,7 @@ WHERE ano <= '2015'
 ORDER BY nome;  <--- Colunas em ordem ALFABÉTICA com ano <= 2015.
 
 Operadores Relacionais Básicos: 
-=   --> Igual (<>)
+=   --> Igual
 !=  --> Diferente
 >   --> Maior
 <   --> Menor

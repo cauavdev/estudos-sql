@@ -11,7 +11,7 @@ WHERE nome = 'PHP';
 ----- Usando o LIKE -----
 
 SELECT * FROM cursos
-WHERE nome LIKE 'P%';   <--- Case Sensitive. Pode ser 'P%' ou 'p%'.
+WHERE nome LIKE 'P%';   <--- NÃO é Case Sensitive. Pode ser 'P%' ou 'p%'.
 
 (Mostra os registros que tem o nome começando em "P".)
 (Sem o %, ele buscaria o nome literalmente sendo: "P".)
