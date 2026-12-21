@@ -4,5 +4,5 @@ Enunciado: "Uma lista com o nome de todas as mulheres (gafanhotas)"
 
 Resposta:
 
-SELECT * FROM gafanhotos
+SELECT nome FROM gafanhotos
 WHERE sexo = 'F';

@@ -4,5 +4,5 @@ Enunciado: "Quantas mulheres têm mais de 1.90m de altura?"
 
 Resposta:
 
-SELECT count(sexo = 'F') FROM gafanhotos
-WHERE altura > '1.90';
+SELECT count(altura) FROM gafanhotos
+WHERE sexo = 'F' AND altura > 1.90;
