@@ -1,0 +1,90 @@
+===== MODELO RELACIONAL =====
+
+---------- Relacionando as Tabelas ----------
+
+
+DIAGRAMA E-R (Entidade-Relacionamento) -
+
+
+Exemplo 1:
+
+ENTIDADE 1:              n   |  n    ENTIDADE 2:
+gafanhoto --> id             |       curso ---> idcurso
+              nome           |                  nome
+              profissao      |                  descricao
+              nascimento     |                  carga
+              sexo           |                  totaulas
+              peso           |                  ano
+              altura         |
+              nacionalidade  |
+
+Eles possuem uma relação (pessoa assiste curso).
+
+- Uma pessoa assiste 'n' (vários) cursos.
+- Um curso pode ser assistido por 'n' pessoas.
+- "Relacionamento 'n-para-n' (ou 'muitos-para-muitos')"
+
+n -> Cardinalidade
+
+
+Exemplo 2:
+
+                [Marido]    1 <--> 1    [Esposa]
+
+- "Relacionamento 'um-para-um'".
+
+
+Exemplo 3:
+
+           [Funcionário]    1 <--> n    [Dependente]
+
+- Um funcionário pode ter um, vários ou nenhum dependente.
+  Neste caso, usamos o 'n'.
+- "Relacionamento de 'um-para-muitos'".
+
+
+Exemplo 4:
+               [Cliente]    n <--> n    [Produto]
+
+
+----- CHAVE ESTRANGEIRA -----
+
+
+Supondo uma Entidade X e uma Entidade Y, as duas possuindo chaves
+primárias cada uma, e queremos criar uma cópia da chave primária de X
+para a Entidade Y. Não poderiam ter duas chaves primárias numa mesma
+Entidade, então chamamos essa cópia de CHAVE ESTRANGEIRA.
+
+- Em resumo, Chave Estrangeira é uma Chave Primária de algum lugar que
+foi para outro lugar.
+
+
+[ Para Relacionamentos Um-Para-Um ]
+
+Escolhe uma Entidade Dominante, pega a Chave Primária da Entidade 
+Não-Dominante e joga como Chave Estrangeira para a Entidade Dominante.
+
+- Em alguns casos, neste tipo de relacionamento, as tabelas podem se
+juntar em uma tabela só. Mas numa relação de marido e mulher, por
+exemplo, não faria sentido por eles terem uma vida individual.
+
+
+[ Para Relacionamentos Um-Para-Muitos ]
+
+Pega a Chave Primária do lado 'Um' e joga no lado 'Muitos (n)'
+como Chave Estrangeira.
+
+
+[ Para Relacionamentos Muitos-Para-Muitos ]
+
+O relacionamento que está entre eles, vira um Entidade Única.
+Exemplo:         [Cliente]  n <-Compra-> n  [Produto]
+
+O 'Compra' vira uma Entidade única.
+
+Fica assim:
+            [Cliente] 1  <-->  n [Compra] n  <-->  1 [Produto]
+
+Seguindo a regra do 'Um-Para-Muitos', a Chave Primária do Cliente e a
+Chave Primária do Produto vão para a Entidade Compra como Chaves
+Estrangeiras.
